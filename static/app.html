@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Downloader — Site Image Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body class="app-page">
+  <header class="app-header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-mark" aria-hidden="true">⬇</span>
+        Site Image Downloader
+      </a>
+      <nav class="nav-pill-group" aria-label="App navigation">
+        <a href="/">Home</a>
+        <a href="/app" class="active">Downloader</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container app-layout">
+      <header class="app-intro">
+        <h1 class="display-sm">Run a crawl</h1>
+        <p class="body-sm">Enter a site URL, choose options, and monitor progress below. Export completes as a ZIP.</p>
+      </header>
+
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="sr-only">Crawl settings</h2>
+        <span class="field-label">What to download</span>
+        <div class="scope-switch" role="tablist" aria-label="Crawl scope">
+          <button type="button" class="scope-tab active" role="tab" id="scopeSite" aria-selected="true" aria-controls="url" data-scope="site">
+            Entire website
+          </button>
+          <button type="button" class="scope-tab" role="tab" id="scopePage" aria-selected="false" aria-controls="url" data-scope="page">
+            One page
+          </button>
+        </div>
+        <p id="scopeHint" class="scope-hint">Crawl every page on the domain and collect all images.</p>
+
+        <label class="field-label" for="url" id="urlLabel">Website URL</label>
+        <input id="url" class="text-input" type="text" placeholder="https://example.com" autocomplete="url" />
+        <div class="form-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="staticOnly" />
+            <span>Static only (no Playwright — faster, may miss JS-rendered images)</span>
+          </label>
+          <div class="workers">
+            <label for="workers">Workers <strong id="workersVal">6</strong></label>
+            <input type="range" id="workers" min="1" max="24" value="6" aria-valuemin="1" aria-valuemax="24" />
+          </div>
+        </div>
+
+        <button type="button" id="start" class="btn btn-primary btn-block">Start download</button>
+      </section>
+
+      <section class="card card-log" aria-labelledby="log-heading">
+        <h2 id="log-heading" class="sr-only">Job log</h2>
+        <div id="statusLine" class="status-line">Ready.</div>
+        <div id="log" class="log-panel" role="log" aria-live="polite"></div>
+        <a id="download" class="dl-link" href="#" style="display:none">↓ Download ZIP</a>
+      </section>
+
+      <p class="hint">
+        Command line:
+        <code>python site_image_downloader.py https://example.com -o ./out</code>
+        · single page:
+        <code>python site_image_downloader.py https://example.com/gallery --single-page -o ./out</code>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer app-footer" style="padding: 2.5rem 0;">
+    <div class="container footer-bottom" style="border: none; padding: 0;">
+      <span>Built by <strong style="color: var(--on-dark);">Chirag Tyagi</strong>, developer of <a href="https://sumvaik.com/" class="footer-scg-link" target="_blank" rel="noopener noreferrer">SCG</a></span>
+      <a href="/" style="color: var(--on-dark-soft);">← Back to home</a>
+    </div>
+  </footer>
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

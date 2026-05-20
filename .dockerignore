@@ -1,0 +1,9 @@
+outputs/
+__pycache__/
+*.py[cod]
+.git/
+.cursor/
+.env
+*.zip
+DESIGN.md
+agent-transcripts/

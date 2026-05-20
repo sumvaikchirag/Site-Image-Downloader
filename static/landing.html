@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Crawl any website and download every image — lazy-loaded, Open Graph, srcset, and more." />
+  <title>Site Image Downloader — Collect every image from a domain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="top-nav animate-in">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-mark" aria-hidden="true">⬇</span>
+        Site Image Downloader
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/app">Open tool</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/app" class="btn btn-primary">Launch app</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="badge-pill dot hero-enter hero-enter-d1">Free · runs in your browser</p>
+          <h1 class="display-xl hero-enter hero-enter-d2" style="margin-top: 1rem;">The better way to collect images from any site</h1>
+          <p class="lead hero-enter hero-enter-d3">
+            Crawl every page on a domain, discover hidden and lazy-loaded assets, then download them all as a ZIP — static HTML or full JavaScript rendering.
+          </p>
+          <div class="hero-cta hero-enter hero-enter-d4">
+            <a href="/app" class="btn btn-primary btn-lg">Start downloading</a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">See how it works</a>
+          </div>
+          <div class="hero-stats hero-enter hero-enter-d5">
+            <div class="stat">
+              <strong>2 phases</strong>
+              <span>Crawl, then download</span>
+            </div>
+            <div class="stat">
+              <strong>JS-ready</strong>
+              <span>Playwright when needed</span>
+            </div>
+            <div class="stat">
+              <strong>ZIP export</strong>
+              <span>One-click archive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup-card hero-mockup" aria-hidden="true">
+          <div class="mockup-chrome"><span></span><span></span><span></span></div>
+          <div class="mockup-body">
+            <div class="mock-url">
+              <input type="text" value="https://example.com" readonly tabindex="-1" />
+              <span class="btn btn-primary">Start</span>
+            </div>
+            <div class="mock-log">
+<span class="ok">🌐  Target domain : example.com</span>
+PHASE 1 — Crawling pages &amp; collecting image URLs
+📄  [1] https://example.com/
+    🖼️   12 new images  (total: 12)
+    🔗  8 new pages queued  (queue: 8)
+...
+PHASE 2 — Downloading images
+    ✅  hero_banner_a1b2c3d4.jpg  (240 KB)
+🏁  DONE — 156 images saved
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg">Everything you need to archive site imagery</h2>
+          <p class="body-md">Built for designers, archivists, and developers who need a complete picture of a site's visual assets — responsibly.</p>
+        </div>
+        <div class="feature-grid cols-3">
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon orange" aria-hidden="true">🔍</div>
+            <h3 class="title-md">Deep crawl</h3>
+            <p class="body-sm">Follows same-domain links across the entire site map, not just the homepage.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon violet" aria-hidden="true">🖼️</div>
+            <h3 class="title-md">Exhaustive discovery</h3>
+            <p class="body-sm">img, srcset, picture, og:image, CSS backgrounds, lazy attributes, and inline URL patterns.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon emerald" aria-hidden="true">⚡</div>
+            <h3 class="title-md">Static or JS rendering</h3>
+            <p class="body-sm">Fast requests for static sites; Playwright scrolls and waits for SPAs and lazy loaders.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-4">
+            <div class="feature-icon violet" aria-hidden="true">📦</div>
+            <h3 class="title-md">ZIP export</h3>
+            <p class="body-sm">All files named with content hashes — no collisions when filenames repeat.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-5">
+            <div class="feature-icon orange" aria-hidden="true">🔄</div>
+            <h3 class="title-md">Smart retries</h3>
+            <p class="body-sm">Referer headers, browser retry for stubborn URLs, and a failed-urls list for review.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-6">
+            <div class="feature-icon emerald" aria-hidden="true">🖥️</div>
+            <h3 class="title-md">CLI or web UI</h3>
+            <p class="body-sm">Same engine behind this landing page and <code style="font-size:0.8em">site_image_downloader.py</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg">How it works</h2>
+          <p class="body-md">Three steps from URL to archive. Use only on sites you are permitted to access.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card reveal reveal-delay-1">
+            <h3 class="title-md">Paste your URL</h3>
+            <p class="body-sm">Enter the starting page — we normalize the domain and queue internal links.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-2">
+            <h3 class="title-md">Crawl &amp; collect</h3>
+            <p class="body-sm">Phase 1 visits every page and builds a deduplicated set of image URLs with live logs.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-3">
+            <h3 class="title-md">Download ZIP</h3>
+            <p class="body-sm">Phase 2 fetches images in parallel; when done, download the archive from the app.</p>
+          </article>
+        </div>
+        <div class="cta-band reveal" style="margin-top: 3rem;">
+          <h2 class="display-sm">Ready to pull every image?</h2>
+          <p class="body-md">Open the tool, paste a URL, and watch the crawl in real time.</p>
+          <a href="/app" class="btn btn-primary btn-lg">Open downloader</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="logo">
+            <span class="logo-mark" aria-hidden="true">⬇</span>
+            Site Image Downloader
+          </a>
+          <p class="body-sm" style="max-width: 20rem; margin-top: 0.5rem;">Crawl domains and export image archives. Use responsibly and respect robots.txt and terms of service.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/app">Launch app</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="/app">Web UI</a></li>
+            <li><span>CLI: site_image_downloader.py</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><span>Only crawl sites you own or have permission to access</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom reveal">
+        <span>Built by <strong style="color: var(--on-dark);">Chirag Tyagi</strong>, developer of <a href="https://sumvaik.com/" class="footer-scg-link" target="_blank" rel="noopener noreferrer">SCG</a></span>
+        <span>© Site Image Downloader</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/landing.js"></script>
+</body>
+</html>

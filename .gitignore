@@ -1,0 +1,16 @@
+# Crawl artifacts — never commit (generated at runtime)
+outputs/
+*.zip
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# IDE / OS
+.cursor/
+.DS_Store
+Thumbs.db
